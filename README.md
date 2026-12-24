@@ -252,8 +252,6 @@ begins like this:
   the last one winning, does change.
 - If an argparse argument becomes optional, people who write options between the arguments, as in
   `copy a.txt --force b.txt`, can get an error or different values. This is reported as an addition.
-- An argparse argument that starts to take everything after it, options included
-  (`argparse.REMAINDER`), is treated like one that takes any number of values.
 - A renamed command, or an option whose name also changed inside the program, is reported as one
   removed and one added.
 

@@ -9,7 +9,7 @@ from rules_page import PAGE, page
 
 from cli_compat._argparse import read_argparse
 from cli_compat._compare import compare, suggested_bump
-from cli_compat._model import Command
+from cli_compat._model import Command, Snapshot
 from cli_compat._rules import RULES
 
 
@@ -65,6 +65,46 @@ def test_the_bump_is_the_biggest_one_needed() -> None:
     assert {change.level for change in changes} == {"breaking", "addition", "harmless"}
     assert suggested_bump(changes) == "major"
     assert suggested_bump([]) == "patch"
+
+
+@pytest.mark.parametrize(
+    ("reverse", "rule"),
+    [(False, "argument-takes-remainder"), (True, "argument-stops-taking-remainder")],
+)
+def test_an_argparse_argument_that_takes_the_rest(reverse: bool, rule: str) -> None:
+    variadic, remainder = argparse.ArgumentParser(), argparse.ArgumentParser()
+    for parser, nargs in ((variadic, "*"), (remainder, argparse.REMAINDER)):
+        parser.add_argument("words", nargs=nargs)
+        parser.add_argument("--force", action="store_true")
+    line = ["x", "--force"]
+    assert vars(variadic.parse_args(line)) == {"words": ["x"], "force": True}
+    assert vars(remainder.parse_args(line)) == {"words": ["x", "--force"], "force": False}
+
+    before, after = read_argparse(variadic), read_argparse(remainder)
+    if reverse:
+        before, after = after, before
+    assert [(change.rule, change.where, change.level) for change in compare(before, after)] == [
+        (rule, "<words>", "breaking")
+    ]
+
+
+def test_remainder_is_saved_and_older_snapshots_still_load() -> None:
+    old = Snapshot.from_json(
+        '{"format": 1, "target": "shop:parser", "framework": "argparse", '
+        '"program": {"abbreviations": true, "options": [{"name": "help", '
+        '"spellings": ["-h", "--help"], "min_values": 0, "max_values": 0}], '
+        '"arguments": [{"name": "words", "min_values": 0, "max_values": null}]}}'
+    )
+    assert compare(old.program, program('parser.add_argument("words", nargs="*")')) == []
+
+    new = Snapshot(
+        "shop:parser", "argparse", program('parser.add_argument("words", nargs=argparse.REMAINDER)')
+    )
+    restored = Snapshot.from_json(new.to_json())
+    assert compare(new.program, restored.program) == []
+    assert [change.rule for change in compare(old.program, restored.program)] == [
+        "argument-takes-remainder"
+    ]
 
 
 OPTION = "parser.add_argument"

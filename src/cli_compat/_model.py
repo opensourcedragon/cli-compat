@@ -41,6 +41,8 @@ class Argument:
     max_values: int | None = 1
     default: Any = None
     choices: list[Any] | None = None
+    takes_remainder: bool = False
+    """Whether the argument takes everything that follows it, including options."""
 
 
 @dataclass

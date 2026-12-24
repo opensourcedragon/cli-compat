@@ -45,7 +45,16 @@ def read_argparse(parser: argparse.ArgumentParser) -> Command:
                 )
             )
         else:
-            command.arguments.append(Argument(action.dest, low, high, default, choices))
+            command.arguments.append(
+                Argument(
+                    action.dest,
+                    low,
+                    high,
+                    default,
+                    choices,
+                    takes_remainder=action.nargs == argparse.REMAINDER,
+                )
+            )
     return command
 
 

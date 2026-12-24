@@ -3,7 +3,8 @@
 <!-- Made by `python tests/rules_page.py` from src/cli_compat/_rules.py. Don't edit it by hand. -->
 
 Every change that cli-compat can report. The examples use argparse, and they are run as tests. The
-same rules cover Click and Typer, except that only argparse lets people shorten options.
+same rules cover Click and Typer, apart from argparse-specific features such as shortened options
+and arguments that take everything that follows them (`argparse.REMAINDER`).
 
 ## Breaking
 
@@ -312,6 +313,34 @@ parser.add_argument("source", nargs="+")
 
 # After
 parser.add_argument("source")
+```
+
+### argument-takes-remainder
+
+An argparse argument starts taking everything that follows it, including options. In this example, `shop x --force` now puts `--force` in `words`.
+
+```python
+# Before
+parser.add_argument("words", nargs="*")
+parser.add_argument("--force", action="store_true")
+
+# After
+parser.add_argument("words", nargs=argparse.REMAINDER)
+parser.add_argument("--force", action="store_true")
+```
+
+### argument-stops-taking-remainder
+
+An argparse argument stops taking everything that follows it. Options that used to be passed as values can now be parsed as options or rejected.
+
+```python
+# Before
+parser.add_argument("words", nargs=argparse.REMAINDER)
+parser.add_argument("--force", action="store_true")
+
+# After
+parser.add_argument("words", nargs="*")
+parser.add_argument("--force", action="store_true")
 ```
 
 ## Addition

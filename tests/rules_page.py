@@ -14,7 +14,8 @@ INTRO = """\
 <!-- Made by `python tests/rules_page.py` from src/cli_compat/_rules.py. Don't edit it by hand. -->
 
 Every change that cli-compat can report. The examples use argparse, and they are run as tests. The
-same rules cover Click and Typer, except that only argparse lets people shorten options.
+same rules cover Click and Typer, apart from argparse-specific features such as shortened options
+and arguments that take everything that follows them (`argparse.REMAINDER`).
 """
 
 LEVELS = {

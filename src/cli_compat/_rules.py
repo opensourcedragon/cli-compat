@@ -25,6 +25,13 @@ _SIZE = 'parser.add_argument("--size")'
 _VERBOSE = 'parser.add_argument("-v", "--verbose", action="store_true")'
 _COPY = 'parser.add_argument("source")\nparser.add_argument("target")'
 _COMMANDS = "commands = parser.add_subparsers()\n"
+_WORDS = (
+    'parser.add_argument("words", nargs="*")\nparser.add_argument("--force", action="store_true")'
+)
+_REMAINDER = (
+    'parser.add_argument("words", nargs=argparse.REMAINDER)\n'
+    'parser.add_argument("--force", action="store_true")'
+)
 
 RULES: dict[str, Rule] = {
     # Commands
@@ -243,6 +250,20 @@ RULES: dict[str, Rule] = {
         "An argument no longer accepts as many values as before.",
         'parser.add_argument("source", nargs="+")',
         'parser.add_argument("source")',
+    ),
+    "argument-takes-remainder": Rule(
+        "breaking",
+        "An argparse argument starts taking everything that follows it, including options. "
+        "In this example, `shop x --force` now puts `--force` in `words`.",
+        _WORDS,
+        _REMAINDER,
+    ),
+    "argument-stops-taking-remainder": Rule(
+        "breaking",
+        "An argparse argument stops taking everything that follows it. Options that used to be "
+        "passed as values can now be parsed as options or rejected.",
+        _REMAINDER,
+        _WORDS,
     ),
     "argument-added": Rule(
         "addition",

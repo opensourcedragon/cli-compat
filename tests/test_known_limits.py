@@ -31,16 +31,6 @@ def test_options_between_argparse_arguments() -> None:
     assert [change.level for change in changes] == ["addition"]
 
 
-def test_an_argparse_argument_that_takes_the_rest() -> None:
-    before, after = argparse.ArgumentParser(), argparse.ArgumentParser()
-    for parser, nargs in ((before, "*"), (after, argparse.REMAINDER)):
-        parser.add_argument("words", nargs=nargs)
-        parser.add_argument("--force", action="store_true")
-    assert before.parse_args(["x", "--force"]).force
-    assert not after.parse_args(["x", "--force"]).force
-    assert compare(read_argparse(before), read_argparse(after)) == []
-
-
 def test_a_click_choice_that_starts_to_care_about_capitals() -> None:
     def shop(case_sensitive: bool) -> click.Command:
         size = click.Choice(["small"], case_sensitive=case_sensitive)

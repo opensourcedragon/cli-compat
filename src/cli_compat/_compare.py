@@ -256,6 +256,12 @@ class _Comparison:
 
     def _argument(self, before: Argument, after: Argument) -> None:
         name = f"<{after.name}>"
+        if after.takes_remainder and not before.takes_remainder:
+            self.add(
+                "argument-takes-remainder", name, "now takes everything after it, including options"
+            )
+        elif before.takes_remainder and not after.takes_remainder:
+            self.add("argument-stops-taking-remainder", name, "no longer takes everything after it")
         counts = f"takes {_count(after)}, and used to take {_count(before)}"
         fewer = _limit(after) < _limit(before)
         if fewer:

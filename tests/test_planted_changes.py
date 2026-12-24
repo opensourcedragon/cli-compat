@@ -20,7 +20,13 @@ from cli_compat._compare import compare
 from cli_compat._model import Command
 from cli_compat._rules import RULES
 
-ARGPARSE_ONLY = {"abbreviation-ambiguous", "abbreviations-off", "abbreviations-on"}
+ARGPARSE_ONLY = {
+    "abbreviation-ambiguous",
+    "abbreviations-off",
+    "abbreviations-on",
+    "argument-takes-remainder",
+    "argument-stops-taking-remainder",
+}
 # In Typer an option always takes the same number of values. A list is given by repeating it.
 NOT_IN_TYPER = {"option-swallows-arguments", "option-takes-more-values"}
 

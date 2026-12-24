@@ -52,7 +52,13 @@ def commands(draw: st.DrawFn, depth: int = 2) -> Command:
             )
     names = draw(st.lists(st.sampled_from(["source", "target", "mode"]), unique=True))
     arguments = [
-        Argument(name, *draw(counts), default=draw(defaults), choices=draw(choices))
+        Argument(
+            name,
+            *draw(counts),
+            default=draw(defaults),
+            choices=draw(choices),
+            takes_remainder=draw(st.booleans()),
+        )
         for name in names
     ]
     subcommands = {}
@@ -91,6 +97,7 @@ OPPOSITES = [
     ({"abbreviations-off"}, {"abbreviations-on"}),
     ({"argument-removed"}, {"argument-added", "argument-inserted", "required-argument-added"}),
     ({"argument-now-required"}, {"argument-now-optional"}),
+    ({"argument-takes-remainder"}, {"argument-stops-taking-remainder"}),
     # These are breaking both ways.
     ({"option-renamed"}, {"option-renamed"}),
     ({"option-reused"}, {"option-reused"}),
