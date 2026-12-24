@@ -13,3 +13,8 @@ body:
     id: idea
     attributes:
       label: What would help?
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Your version of cli-compat (`cli-compat --version`).

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.metadata
 import io
 import json
 import sys
@@ -22,6 +23,11 @@ def build_parser() -> argparse.ArgumentParser:
         prog="cli-compat",
         description="Find changes to a command line program that would break its users' scripts.",
         epilog="Exit codes: 0 nothing breaking, 1 breaking changes, 2 couldn't do the job.",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {importlib.metadata.version('cli-compat')}",
     )
     commands = parser.add_subparsers(dest="command", required=True)
 

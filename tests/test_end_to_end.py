@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.metadata
 import json
 from pathlib import Path
 
@@ -29,6 +30,12 @@ number = 3
 
 SAVED = "Saved shop:parser to cli-compat.json (commands: 1, options: 4)\n"
 PATCH = "No changes found\nSuggested version bump: patch\n"
+
+
+def test_version(tmp_path: Path) -> None:
+    result = run(tmp_path, "--version")
+    assert result.returncode == 0
+    assert result.stdout.strip() == f"cli-compat {importlib.metadata.version('cli-compat')}"
 
 
 @pytest.fixture
