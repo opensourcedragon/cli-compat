@@ -140,6 +140,29 @@ OPTION = "parser.add_argument"
             f'{OPTION}("--n", default=True)',
             [("default-changed", "--n")],
         ),
+        # A number and the text for it are the same default, but another number or a bool is not.
+        (f'{OPTION}("--n", type=int, default=1)', f'{OPTION}("--n", type=int, default="1")', []),
+        (f'{OPTION}("--n", type=int, default="1")', f'{OPTION}("--n", type=int, default=1)', []),
+        (
+            f'{OPTION}("--n", type=int, default=1)',
+            f'{OPTION}("--n", type=int, default="2")',
+            [("default-changed", "--n")],
+        ),
+        (
+            f'{OPTION}("--n", default=True)',
+            f'{OPTION}("--n", default="True")',
+            [("default-changed", "--n")],
+        ),
+        (
+            f'{OPTION}("--n", type=int, nargs="+", default=[1, 2])',
+            f'{OPTION}("--n", type=int, nargs="+", default=["1", "2"])',
+            [],
+        ),
+        (
+            f'{OPTION}("--n", type=int, nargs="+", default=[1, 2])',
+            f'{OPTION}("--n", type=int, nargs="+", default=["1", "3"])',
+            [("default-changed", "--n")],
+        ),
         (f'{OPTION}("-v", action="count")', f'{OPTION}("-v", action="count", default=0)', []),
         (f'{OPTION}("--n", action="append")', f'{OPTION}("--n", action="append", default=[])', []),
         (

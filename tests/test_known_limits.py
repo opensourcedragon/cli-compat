@@ -53,15 +53,6 @@ def test_a_click_choice_that_starts_to_care_about_capitals() -> None:
     assert compare(read_click(before), read_click(after), "click", "click") == []
 
 
-def test_a_default_written_as_text_or_as_a_number() -> None:
-    before, after = argparse.ArgumentParser(), argparse.ArgumentParser()
-    before.add_argument("--copies", type=int, default=1)
-    after.add_argument("--copies", type=int, default="1")
-    assert before.parse_args([]) == after.parse_args([])
-    changes = compare(read_argparse(before), read_argparse(after))
-    assert [change.rule for change in changes] == ["default-changed"]
-
-
 def test_a_click_value_that_starts_with_a_dash() -> None:
     before = click.Command("shop", params=[click.Option(["--offset"])])
     optional = click.Option(["--offset"], is_flag=False, flag_value="1")

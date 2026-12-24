@@ -239,7 +239,6 @@ begins like this:
 - What the program does and prints. Only what it accepts is compared.
 - The type of a value, such as text becoming a whole number, and limits such as a smallest number.
 - Whether a Click or Typer choice accepts capitals and small letters alike (`case_sensitive`).
-- A default written as text and the same one written as a number, such as `"1"` and `1`, count as different.
 - Options that can't be used together, and environment variables that set an option.
 - A default that is worked out when the program starts, such as the number of processors, can differ
   between your computer and CI. Folders inside your home folder or the current folder are handled.

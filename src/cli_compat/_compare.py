@@ -166,7 +166,7 @@ class _Comparison:
     def _default(self, name: str, before: Option | Argument, after: Option | Argument) -> None:
         old, new = _settle(before), _settle(after)
         # True and 1 are equal in Python, and they aren't the same default.
-        if json.dumps(old, sort_keys=True) != json.dumps(new, sort_keys=True):
+        if json.dumps(_typed(old), sort_keys=True) != json.dumps(_typed(new), sort_keys=True):
             message = f"has a different default: {_show(after.default)}, and it was "
             message += _show(before.default)
             self.add("default-changed", name, message)
@@ -429,6 +429,21 @@ def _settle(item: Option | Argument) -> Any:
     value = item.default
     if value is False or value == [] or (item.max_values == 0 and value == 0):
         return None
+    return value
+
+
+def _typed(value: Any) -> Any:
+    """A number and the text that a user would type for it are the same default.
+
+    A program with `type=int` turns the default `"1"` into `1`. `True` is not `1` here, and
+    `"True"` is not `True`.
+    """
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, int | float):
+        return str(value)
+    if isinstance(value, list):
+        return [_typed(each) for each in value]
     return value
 
 
