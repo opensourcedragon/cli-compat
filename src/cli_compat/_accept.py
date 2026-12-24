@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import tomllib
 from dataclasses import dataclass
+from difflib import get_close_matches
 from pathlib import Path
 from typing import Any
 
@@ -53,8 +54,14 @@ def _entry(file: Path, number: int, entry: Any) -> Accepted:
         raise CliCompatError(f"{place} has '{unknown[0]}'. Use 'rule', 'reason' and 'where'.")
     if not entry.get("rule") or not entry.get("reason", "").strip():
         raise CliCompatError(f"{place} needs a 'rule' and a 'reason'.")
-    if entry["rule"] not in RULES:
-        raise CliCompatError(f"{place}: there is no rule called '{entry['rule']}'.")
-    if RULES[entry["rule"]].level != "breaking":
-        raise CliCompatError(f"{place}: '{entry['rule']}' isn't breaking, so leave it out.")
+    rule = entry["rule"]
+    if rule not in RULES:
+        breaking_rules = [name for name, details in RULES.items() if details.level == "breaking"]
+        matches = get_close_matches(rule, breaking_rules, n=1)
+        message = f"{place}: there is no rule called '{rule}'."
+        if matches:
+            message += f" Did you mean '{matches[0]}'?"
+        raise CliCompatError(message)
+    if RULES[rule].level != "breaking":
+        raise CliCompatError(f"{place}: '{rule}' isn't breaking, so leave it out.")
     return Accepted(**entry)

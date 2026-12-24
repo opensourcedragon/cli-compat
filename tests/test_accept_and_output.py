@@ -88,6 +88,15 @@ def test_a_mistyped_place_is_explained(shop: Path) -> None:
         (ENTRY.replace("reason", "# reason"), "needs a 'rule' and a 'reason'"),
         (ENTRY.replace("Nobody needs it since 2.0", " "), "needs a 'rule' and a 'reason'"),
         (ENTRY.replace("option-removed", "option-gone"), "there is no rule called 'option-gone'"),
+        (
+            ENTRY.replace("option-removed", "option-remove"),
+            "there is no rule called 'option-remove'. Did you mean 'option-removed'?\n",
+        ),
+        (ENTRY.replace("option-removed", "xyzzy"), "there is no rule called 'xyzzy'.\n"),
+        (
+            ENTRY.replace("option-removed", "visibility-change"),
+            "there is no rule called 'visibility-change'.\n",
+        ),
         (ENTRY.replace("option-removed", "option-added"), "'option-added' isn't breaking"),
         (ENTRY.replace("where", "place"), "has 'place'. Use 'rule', 'reason' and 'where'."),
         (ENTRY.replace('"--size"', "3"), "needs text for 'rule', 'reason' and 'where'"),

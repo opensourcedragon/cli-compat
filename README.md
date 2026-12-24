@@ -129,6 +129,8 @@ The rule is the name in square brackets at the end of the line. `where` is the p
 or, for an option of a command, `order --size`. The check now shows that change as accepted, and passes once nothing
 else is breaking. It still suggests a major version.
 
+If you mistype a rule name, the check suggests the closest breaking rule when it finds a close match.
+
 Leave out `where` to accept a rule for the whole program. That suits `abbreviation-ambiguous`: argparse
 lets people shorten `--verbose` to `--verb`, so nearly any new option can break someone. If you never
 promised that, say so once:
